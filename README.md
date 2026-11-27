@@ -65,7 +65,6 @@ builder.Services.AddControllers(options =>
 ### Головний проєкт [AspNetAssignments](AspNetAssignments):
 
 > * **Data** — `using AspNetAssignments.Data;`
->
 > * **Models** — `using AspNetAssignments.Models.<сутність>;`
 > * **Entity** — `using AspNetAssignments.Entity.<сутність>;`
 > * **DTOs** — `using AspNetAssignments.DTOs.<сутність>;`
@@ -82,13 +81,25 @@ builder.Services.AddControllers(options =>
 > * **Exceptions** — `using AspNetAssignments.Exceptions;` 
 > * **Root / Program** — `using AspNetAssignments;` 
 
+
+
 ### Проєкт [AspNetAssignments.Tests](AspNetAssignments.Tests):
 > * **Tests** — `using AspNetAssignments.Tests;`
->
 > * **TestControllers** — `using AspNetAssignments.Tests.TestControllers.<сутність>;`
 > * **Integration** — `using AspNetAssignments.Tests.IntegrationTests.<сутність>;`
 
 
+
+### Проєкт [AspNetAssignments.AuthTemp](AspNetAssignments.AuthTemp)
+> * **Root / Program** — `using AspNetAssignments.AuthTemp;`
+> * **Controllers** — `using AspNetAssignments.AuthTemp.Controllers;`
+> * **DTO** — `using AspNetAssignments.AuthTemp.DTO;`
+> * **Entity** — `using AspNetAssignments.AuthTemp.Entity;`
+> * **Services** — `using AspNetAssignments.AuthTemp.Services;`
+
+
+### Проєкт [AspNetAssignments.CQRSTemplate](AspNetAssignments.CQRSTemplate)
+> Дуже багато namespac`ів(мабуть через деякий час заповню цей пункт)
 
 ---
 
@@ -109,21 +120,5 @@ builder.Services.AddControllers(options =>
 ---
 
 ## 🚀 Остання влита робота:
-### Класна робота за 21.11.2026 (гілка `classwork-21-11-2026`)
-Створено окремий навчальний проєкт **`AspNetAssignments.CQRSTemplate`** для практики організації ASP.NET Core-застосунку за принципами **CQRS** та `MediatR`.
-
-Було реалізовано:
-* Додано сутність `User` та контекст EF Core `AppDbContext` із `DbSet<User>`.
-* Додано класи запитів і команд для сценарію користувачів.
-* Реалізовано команду створення користувача `CreateUserCommand` через `CreateUserCommandHandler`.
-* Додано перевірку наявності користувача з таким самим email через асинхронний метод `AnyAsync`.
-* Реалізовано запит отримання користувача `GetUserByIdQuery` через `GetUserByIdHandler` із проєкціонуванням у `UserDto`.
-* Реалізовано видалення користувача через `DeleteUserCommand` та `DeleteUserCommandHandler`.
-* Додано використання `CancellationToken` в асинхронних операціях та EF Core-запитах.
-* Підключено простір імен `Microsoft.EntityFrameworkCore` для асинхронних extension-методів (`AnyAsync`, `AsNoTracking`, `FirstOrDefaultAsync`).
-* Проєкт перевірено збіркою; перевірка **Build succeeded** успішно пройдена.
-
-### Підтвердження виконання (Скріншоти та результати тестування):
-* Стан проєкту: збірка успішно завершена.
-* Команди CQRS для користувача: створення, пошук за ID та видалення.### Підтвердження виконання (Скріншоти та результати тестування) для практичної або домашньої роботи:
-
+### Практична робота за 21.11.2026 (гілка `practice-21-11-2026`)
+Без скріншотів, тому що треба робиит контролери, але ми не робили їх, тому краще залишив ось так.
