@@ -1,0 +1,43 @@
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using AspNetAssignments.CQRSTemplate.Features.User.Command.CreateUser;
+using AspNetAssignments.CQRSTemplate.Features.User.Command.DeleteUser;
+using AspNetAssignments.CQRSTemplate.Features.User.Query.GetUserById;
+
+namespace AspNetAssignments.CQRSTemplate.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class UserController : Controller
+    {
+        private readonly ISender _sender;
+
+        public UserController(ISender sender)
+        {
+            _sender = sender;
+        }
+
+        [HttpGet("{id:guid}")]
+        public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
+        {
+            var user = await _sender.Send(new GetUserByIdQuery(id), cancellationToken);
+            return user is not null ? Ok(user) : NotFound();
+        }
+        [HttpPost("create-user")]
+        public async Task<IActionResult> Create([FromBody] CreateUserCommand command,
+            CancellationToken cancellationToken)
+        {
+            var userId = await _sender.Send(command, cancellationToken);
+            return CreatedAtAction(nameof(GetById), new { id = userId }, new { Id = userId });
+        }
+
+        [HttpDelete("{id:guid}")]
+        public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
+        {
+            var delete = await _sender.Send(new DeleteUserCommand(id), cancellationToken);
+            return delete ? NoContent() : NotFound();
+        }
+        
+
+    }
+}
