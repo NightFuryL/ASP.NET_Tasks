@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using AspNetAssignments.CQRSTemplate.Features.User.Command.CreateUser;
 using AspNetAssignments.CQRSTemplate.Features.User.Command.DeleteUser;
+using AspNetAssignments.CQRSTemplate.Features.User.Query.GetAllUsers;
 using AspNetAssignments.CQRSTemplate.Features.User.Query.GetUserById;
 
 namespace AspNetAssignments.CQRSTemplate.Controllers
@@ -15,6 +16,13 @@ namespace AspNetAssignments.CQRSTemplate.Controllers
         public UserController(ISender sender)
         {
             _sender = sender;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+        {
+            var users = await _sender.Send(new GetAllUsersQuery(), cancellationToken);
+            return Ok(users);
         }
 
         [HttpGet("{id:guid}")]
