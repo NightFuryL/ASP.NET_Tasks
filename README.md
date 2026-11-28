@@ -120,18 +120,14 @@ builder.Services.AddControllers(options =>
 ---
 
 ## 🚀 Остання влита робота:
-### Домашня робота за 21.11.2026 (гілка `hw-21-11-2026`)
-У навчальному проєкті **[`AspNetAssignments.CQRSTemplate`](AspNetAssignments.CQRSTemplate)** реалізовано повноцінний патерн **CQRS** із використанням `MediatR` та `FluentValidation` для сутності `Product`.
+### Класна робота за 28.11.2026 (гілка `classwork-28-11-2026`)
 
-Було реалізовано:
-* Створено сутність `Product` (`Id`, `Name`, `Description`, `Price`, `Quantity`, `CreatedAt`) у просторі імен `AspNetAssignments.CQRSTemplate.Entity`.
-* Додано `DbSet<Product> Products` до контексту бази даних `AppDbContext`.
-* Створено `ProductDto` для проєкції та безпечної передачі даних продукту.
-* **Команди (Commands):**
-  * `CreateProductCommand` — створення нового товару із валідацією полів через `CreateProductCommandValidator` (`FluentValidation`).
-  * `UpdateProductCommand` — оновлення наявного товару за `Id` із відповідною валідацією через `UpdateProductCommandValidator`.
-  * `DeleteProductCommand` — видалення товару за `Id` через `DeleteProductCommandHandler`.
-* **Запити (Queries):**
-  * `GetProductByIdQuery` — отримання інформації про товар за його унікальним `Id` через `GetProductByIdHandler` із мапінгом у `ProductDto`.
-  * `GetAllProductsQuery` — отримання списку всіх товарів через `GetAllProductsQueryHandler` із мапінгом у `List<ProductDto>`.
-* Забезпечено використання оптимізованого зчитування `AsNoTracking()`, асинхронних методів EF Core та підтримку скасування запитів через `CancellationToken`.
+На занятті ми продовжили роботу над проєктом **AspNetAssignments.CQRSTemplate** і реалізували CQRS-функціонал для сутності `User`:
+
+* Створили контролер `UserController` із ендпоінтами для отримання, створення та видалення користувачів.
+* Додали команди `CreateUserCommand` та `DeleteUserCommand` і їхні обробники `Handler` через бібліотеку MediatR.
+* Додали запит `GetUserByIdQuery` для пошуку користувача за ідентифікатором.
+* Реалізували валідацію команди створення користувача за допомогою **FluentValidation**.
+* Зареєстрували `ValidationBehavior<TRequest, TResponse>` як MediatR pipeline behavior для автоматичної перевірки запитів перед виконанням handler-а.
+* Додали глобальний обробник винятків `GlobalExceptionHandler` для повернення відповідей `400 Bad Request` при помилках валідації та `409 Conflict` при порушенні бізнес-логіки.
+* Налаштували MediatR, FluentValidation та глобальну обробку винятків у `Program.cs`.
