@@ -120,24 +120,17 @@ builder.Services.AddControllers(options =>
 ---
 
 ## 🚀 Остання влита робота:
-### Практична(вона є і домашня) робота за 29.11.2026 (гілка `practice-29-11-2026`)
-Все було зроблено в проєкті [**AspNetAssignments.CQRSTemplate**](AspNetAssignments.CQRSTemplate)
+### Класна робота за 05.12.2026 (гілка `classwork-05-12-2026`)
+
+Все було зроблено в проєкті [**AspNetAssignments.WeatherApi**](AspNetAssignments.WeatherApi).
+
+На парі пройдено:
+* Підключення до зовнішнього Open-Meteo API через typed `HttpClient`.
+* Реєстрація та налаштування типізованого клієнта в `Program.cs`.
+* Отримання даних про поточну погоду, температуру, вітер і часовий пояс.
+* Використання `Polly`: тайм-аут, exponential retry із jitter та circuit breaker.
+* Обробка помилок зовнішнього сервісу та повернення HTTP-статусів `502` і `503`.
+* Налаштування Swagger/OpenAPI для тестування ендпоінта погоди.
+
 ### Скріншоти виконання програми: 
 
-
-![немає](images/1.png)
->
-![немає](images/2.png)
->
-![немає](images/3.png)
->
-![немає](images/4.png)
->
-![немає](images/5.png)
->
-![немає](images/6.png)
->
-![немає](images/7.png)
->
-![немає](images/8.png)
->
