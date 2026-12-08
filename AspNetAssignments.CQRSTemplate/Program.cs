@@ -1,9 +1,11 @@
 using AspNetAssignments.CQRSTemplate.Data;
+using AspNetAssignments.CQRSTemplate.Features.User.Common.Behavior;
+using AspNetAssignments.CQRSTemplate.Features.User.Common.Exceptions;
+using AspNetAssignments.CQRSTemplate.Features.User.Common.Options;
 using FluentValidation;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using AspNetAssignments.CQRSTemplate.Features.User.Common.Behavior;
-using AspNetAssignments.CQRSTemplate.Features.User.Common.Exceptions;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +24,7 @@ builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
     cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+    cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));
 });
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
@@ -30,8 +33,17 @@ builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddOptions<JwtOptions>()
+    .Bind(builder.Configuration.GetSection(JwtOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+builder.Host.UseSerilog((context, configuration) =>
+    configuration.ReadFrom.Configuration(context.Configuration));
 
 var app = builder.Build();
+
+app.UseSerilogRequestLogging();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

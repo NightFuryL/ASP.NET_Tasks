@@ -1,5 +1,7 @@
-﻿namespace AspNetAssignments.CQRSTemplate.Entity;
-public class User
+﻿using Microsoft.AspNetCore.Identity;
+
+namespace AspNetAssignments.CQRSTemplate.Entity;
+public class User : IdentityUser<Guid>
 {
     public Guid Id { get; set; }
     public string FirstName { get; set; } = string.Empty;
