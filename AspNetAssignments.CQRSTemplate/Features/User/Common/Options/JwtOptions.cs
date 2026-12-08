@@ -17,5 +17,6 @@ public class JwtOptions
     public string Audience { get; set; } = string.Empty;
 
     [Required]
+    [Range(1, int.MaxValue, ErrorMessage = "ExpirationMinutes must be greater than 0")]
     public int ExpirationMinutes { get; set; }
 }
