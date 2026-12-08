@@ -17,7 +17,7 @@ public class GetAllUsersQueryHandler : IRequestHandler<GetAllUsersQuery, List<Us
     public async Task<List<UserDto>> Handle(GetAllUsersQuery request, CancellationToken cancellationToken)
     {
         return await _appDbContext.Users.AsNoTracking()
-            .Select(u => new UserDto(u.Id, u.FirstName, u.Email, u.Role, u.CreatedAt))
+            .Select(u => new UserDto(u.Id, u.FirstName, u.Email ?? string.Empty, u.Role, u.CreatedAt))
             .ToListAsync(cancellationToken);
     }
 }

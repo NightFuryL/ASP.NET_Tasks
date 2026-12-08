@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using AspNetAssignments.CQRSTemplate.Features.Product.Command.CreateProduct;
 using AspNetAssignments.CQRSTemplate.Features.Product.Command.DeleteProduct;
@@ -10,6 +11,7 @@ namespace AspNetAssignments.CQRSTemplate.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class ProductController : Controller
     {
         private readonly ISender _sender;
@@ -34,6 +36,7 @@ namespace AspNetAssignments.CQRSTemplate.Controllers
         }
 
         [HttpPost("create-product")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([FromBody] CreateProductCommand command,
             CancellationToken cancellationToken)
         {
@@ -42,6 +45,7 @@ namespace AspNetAssignments.CQRSTemplate.Controllers
         }
 
         [HttpPut("{id:guid}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(Guid id, [FromBody] UpdateProductCommand command,
             CancellationToken cancellationToken)
         {
@@ -55,6 +59,7 @@ namespace AspNetAssignments.CQRSTemplate.Controllers
         }
 
         [HttpDelete("{id:guid}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
         {
             var delete = await _sender.Send(new DeleteProductCommand(id), cancellationToken);

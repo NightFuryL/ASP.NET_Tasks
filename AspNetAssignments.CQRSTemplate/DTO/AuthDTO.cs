@@ -1,0 +1,5 @@
+namespace AspNetAssignments.CQRSTemplate.DTO;
+
+public record RegisterRequest(string FirstName, string LastName, string Email, string Password, string Role = "User");
+public record LoginRequest(string Email, string Password);
+public record AuthResponse(string Token, string Email, string FullName, IEnumerable<string> Roles);

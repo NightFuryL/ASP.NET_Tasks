@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using AspNetAssignments.CQRSTemplate.Features.User.Command.CreateUser;
 using AspNetAssignments.CQRSTemplate.Features.User.Command.DeleteUser;
@@ -9,6 +10,7 @@ namespace AspNetAssignments.CQRSTemplate.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class UserController : Controller
     {
         private readonly ISender _sender;
@@ -32,6 +34,7 @@ namespace AspNetAssignments.CQRSTemplate.Controllers
             return user is not null ? Ok(user) : NotFound();
         }
         [HttpPost("create-user")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([FromBody] CreateUserCommand command,
             CancellationToken cancellationToken)
         {
@@ -40,6 +43,7 @@ namespace AspNetAssignments.CQRSTemplate.Controllers
         }
 
         [HttpDelete("{id:guid}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
         {
             var delete = await _sender.Send(new DeleteUserCommand(id), cancellationToken);
