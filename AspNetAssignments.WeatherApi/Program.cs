@@ -59,6 +59,46 @@ public class Program
                 pipeline.AddTimeout(TimeSpan.FromSeconds(3));
             });
 
+        builder.Services.AddHttpClient<IGeocodingClient, GeocodingClient>(client =>
+        {
+            client.BaseAddress = new Uri("https://geocoding-api.open-meteo.com/");
+            client.DefaultRequestHeaders.Add("Accept", "application/json");
+        })
+            .AddResilienceHandler("open-meteo-geocoding-pipeline", pipeline =>
+            {
+                pipeline.AddTimeout(TimeSpan.FromSeconds(10));
+                pipeline.AddRetry(new HttpRetryStrategyOptions
+                {
+                    MaxRetryAttempts = 3,
+                    Delay = TimeSpan.FromMilliseconds(500),
+                    BackoffType = DelayBackoffType.Exponential,
+                    UseJitter = true,
+                    OnRetry = args =>
+                    {
+                        Console.ForegroundColor = ConsoleColor.Yellow;
+                        Console.WriteLine($"[Polly Geocoding Retry] Try# {args.AttemptNumber + 1}. " +
+                            $"Message: {args.Outcome.Exception?.Message ?? args.Outcome.Result?.StatusCode.ToString()}");
+                        Console.ResetColor();
+                        return ValueTask.CompletedTask;
+                    }
+                });
+                pipeline.AddCircuitBreaker(new HttpCircuitBreakerStrategyOptions
+                {
+                    SamplingDuration = TimeSpan.FromSeconds(30),
+                    FailureRatio = 0.5,
+                    MinimumThroughput = 5,
+                    BreakDuration = TimeSpan.FromSeconds(15),
+                    OnOpened = _ =>
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("[Polly Geocoding Circuit Breaker] Security is work");
+                        Console.ResetColor();
+                        return ValueTask.CompletedTask;
+                    }
+                });
+                pipeline.AddTimeout(TimeSpan.FromSeconds(3));
+            });
+
 
 
         var app = builder.Build();
